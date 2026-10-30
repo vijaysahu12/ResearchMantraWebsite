@@ -1,3 +1,4 @@
+import { environment } from '../environments/environment';
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
@@ -21,10 +22,12 @@ export const serverRoutes: ServerRoute[] = [
     path: 'research/plans',
     renderMode: RenderMode.Client
   },
-  {
-    path: 'research/test-payment',
-    renderMode: RenderMode.Client
-  },
+  ...(environment.production ? [] : [
+    {
+      path: 'research/test-payment',
+      renderMode: RenderMode.Client
+    } satisfies ServerRoute
+  ]),
   {
     path: 'research/purchases',
     renderMode: RenderMode.Client

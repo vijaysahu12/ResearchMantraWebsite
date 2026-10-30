@@ -1,3 +1,4 @@
+import { environment } from '../environments/environment';
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { WhyChooseRmComponent } from './components/why-choose-rm/why-choose-rm.component';
@@ -101,16 +102,18 @@ export const routes: Routes = [
           (component) => component.ResearchProductDetailComponent,
         ),
     },
-    {
-      path: 'research/test-payment',
-      canActivate: [researchAuthGuard],
-      loadComponent: () =>
-        import(
-          './components/research-test-payment/research-test-payment.component'
-        ).then(
-          (component) => component.ResearchTestPaymentComponent,
-        ),
-    },
+    ...(environment.production ? [] : [
+      {
+        path: 'research/test-payment',
+        canActivate: [researchAuthGuard],
+        loadComponent: () =>
+          import(
+            './components/research-test-payment/research-test-payment.component'
+          ).then(
+            (component) => component.ResearchTestPaymentComponent,
+          ),
+      }
+    ]),
     {
       path: 'research/purchases',
       canActivate: [researchAuthGuard],

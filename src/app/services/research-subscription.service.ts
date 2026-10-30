@@ -184,6 +184,7 @@ export class ResearchSubscriptionService {
   }
 
   completeTestPayment(linkId: string): Observable<PaymentStatusResult> {
+    if (environment.production) throw new Error('Test payments are unavailable in production');
     const session = this.requireSession();
     return this.http.post<PaymentStatusResult>(
       `${environment.gatewayUrl}payment/cashfree/orders/${encodeURIComponent(linkId)}/test-complete`,
