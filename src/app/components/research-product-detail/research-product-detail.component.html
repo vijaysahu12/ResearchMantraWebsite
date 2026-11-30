@@ -99,7 +99,10 @@
               <div class="price-line">
                 @if (item.price > 0) {
                   <span class="price">₹{{ item.price | number:'1.0-0' }}</span>
-                  @if (item.discount && +item.discount > 0) { <span class="discount">{{ +item.discount | number:'1.0-0' }}% OFF</span> }
+                  @if (originalPrice(); as mrp) {
+                    <s class="mrp"><span class="sr-only">Original price </span>₹{{ mrp | number:'1.0-0' }}</s>
+                    <span class="discount">{{ +item.discount! | number:'1.0-0' }}% OFF</span>
+                  }
                 } @else {
                   <span class="price free">Free</span>
                 }

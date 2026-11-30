@@ -80,7 +80,7 @@ export class App {
     if (!this.isBrowser || !environment.production) return;
     Clarity.init('y32b0yanv1');
   }
-
+ 
   closePromo(): void {
     this.isPromoOpen.set(false);
   }
