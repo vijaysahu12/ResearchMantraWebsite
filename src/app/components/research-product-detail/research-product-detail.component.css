@@ -114,10 +114,12 @@
 /* Side buy card */
 .detail-side { position: relative; }
 .buy-card { position: sticky; top: 20px; padding: 22px; border: 1px solid #e2e9f1; border-radius: 18px; background: #fff; box-shadow: 0 12px 34px rgba(15,45,80,.08); }
-.price-line { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+.price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 16px; }
+.mrp { color: #8a9bad; font-size: 16px; font-weight: 600; text-decoration: line-through; }
 .price { font-size: 30px; font-weight: 900; color: #0f2b47; letter-spacing: -.02em; }
 .price.free { color: #087443; }
 .discount { color: #087443; font-size: 13px; font-weight: 800; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .buy-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(135deg,#0f75db,#0757a4); font: inherit; font-weight: 850; text-decoration: none; cursor: pointer; box-shadow: 0 10px 22px rgba(13,108,202,.24); transition: transform .18s, box-shadow .2s, filter .2s; }
 .buy-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(13,108,202,.3); filter: brightness(1.04); }
 .buy-btn.secondary { background: linear-gradient(135deg,#0f9d58,#0b7a43); box-shadow: 0 10px 22px rgba(15,157,88,.24); }

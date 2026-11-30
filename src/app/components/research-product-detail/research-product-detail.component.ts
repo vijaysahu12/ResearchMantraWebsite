@@ -38,6 +38,18 @@ export class ResearchProductDetailComponent implements OnInit {
     return Boolean(product?.isInMyBucket && product?.isInValidity);
   });
 
+  /**
+   * The pre-discount price (MRP) shown struck through next to the price. `price` from
+   * GetProductById is already discounted — monthly rate × months × (100 − discount) / 100 —
+   * so the MRP is recovered from those two fields. Null when there is no real discount.
+   */
+  readonly originalPrice = computed(() => {
+    const product = this.product();
+    const discount = Number(product?.discount);
+    if (!product || !(product.price > 0) || !(discount > 0) || discount >= 100) return null;
+    return Math.round((product.price * 100) / (100 - discount));
+  });
+
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) {
